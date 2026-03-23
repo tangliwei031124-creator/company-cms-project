@@ -1,0 +1,15 @@
+<view class="container">
+
+  <view class="title">
+    {{post.title.rendered}}
+  </view>
+
+  <view class="subtitle">
+    {{post.date}}
+  </view>
+
+  <view class="content">
+    <rich-text nodes="{{post.content.rendered}}"></rich-text>
+  </view>
+
+</view>

@@ -1,0 +1,39 @@
+<view class="container">
+
+  <!-- 标题 -->
+  <view class="title">最新文章</view>
+  <view class="subtitle">来自官网的内容同步</view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading">
+    加载中...
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!loading && posts.length === 0}}" class="empty">
+    暂无数据
+  </view>
+
+  <!-- 文章列表 -->
+  <view wx:for="{{posts}}" wx:key="id" class="card fade-in">
+
+    <view class="list-item" bindtap="goDetail" data-id="{{item.id}}">
+
+      <view class="title">
+        {{item.title.rendered}}
+      </view>
+
+      <view class="subtitle">
+        {{item.date}}
+      </view>
+
+      <!-- 简介（去HTML标签） -->
+      <view class="content">
+        {{item.excerptText}}
+      </view>
+
+    </view>
+
+  </view>
+
+</view>
